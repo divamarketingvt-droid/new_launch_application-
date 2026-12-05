@@ -154,7 +154,9 @@ body.seq .o1,body.burn .o1{animation-duration:12s}
 .bhead h2{margin:0;font-weight:800;font-size:clamp(24px,3.4vw,46px);line-height:1.05}
 .bhead .mini{display:flex;gap:16px;align-items:center}
 .pct{font-weight:800;font-size:clamp(26px,3.6vw,48px);color:var(--lime);font-variant-numeric:tabular-nums}
-.graph{height:clamp(150px,30vh,280px)}
+.graph{height:clamp(170px,34vh,320px)}
+.pk{fill:#fff;filter:drop-shadow(0 0 8px #e9f86a) drop-shadow(0 0 3px #fff)}
+.pk2{fill:#e9f86a}
 .graph svg{width:100%;height:100%;overflow:visible}
 .gseg{stroke:rgba(255,255,255,.18);stroke-width:4;stroke-linecap:round}
 .gfill{stroke:#e9f86a;stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px #b2ca08)}
@@ -172,10 +174,19 @@ body.seq .o1,body.burn .o1{animation-duration:12s}
 .bcard .k{color:var(--lime);font-weight:700;font-size:clamp(15px,1.6vw,20px)}
 .bcard h3{margin:4px 0 10px;font-weight:800;font-size:clamp(36px,5.6vw,84px);line-height:1;animation:fromL .7s cubic-bezier(.2,.9,.2,1) both}
 .bcard p{margin:0;font-size:clamp(16px,1.8vw,24px);max-width:34ch;opacity:.95;animation:up .6s .25s both}
-.bvis{position:relative;height:min(36vh,30vw);aspect-ratio:4/3;justify-self:center;animation:zoom .7s .15s cubic-bezier(.2,.8,.2,1) both}
+.bvis{position:relative;width:min(46vw,64vh);justify-self:center;animation:zoom .7s .15s cubic-bezier(.2,.8,.2,1) both}
 .bfoot{display:flex;align-items:center;gap:12px;font-size:14px}
 .bfoot .bar{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden}.bfoot .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1ac2c1,#b2ca08);transition:width .5s}
-@media(max-width:700px){.gnode .lb{display:none}.gnode.now .lb{display:block}.bmain{grid-template-columns:1fr}.bvis{height:24vh}}
+@media(max-width:700px){.gnode .lb{display:none}.gnode.now .lb{display:block}.bmain{grid-template-columns:1fr}.bvis{width:80vw}}
+.lapm{position:relative;filter:drop-shadow(0 30px 50px rgba(0,0,0,.4))}
+.scr2{position:relative;aspect-ratio:16/10;border:clamp(8px,1vw,12px) solid #0b1f24;border-radius:16px 16px 0 0;background:linear-gradient(160deg,#f6fdfd,#dff3f3);overflow:hidden}
+.ubar{position:absolute;left:0;right:0;top:0;height:9%;display:flex;align-items:center;gap:5px;padding:0 3%;background:#06403f;color:#cfeeee;font-size:clamp(10px,1vw,13px);text-shadow:none}
+.ubar i{width:.7em;height:.7em;border-radius:50%;background:#ff6b6b}.ubar i:nth-child(2){background:#f2c14e}.ubar i:nth-child(3){background:#b2ca08}.ubar span{margin-left:auto;margin-right:auto;opacity:.85}
+.stage2{position:absolute;left:6%;right:6%;top:15%;bottom:6%}
+.base2{display:block;height:clamp(10px,1.6vh,16px);margin:0 -9%;border-radius:0 0 18px 18px;background:linear-gradient(#d7e1e3,#8fa2a6);position:relative}
+.base2::after{content:"";position:absolute;left:42%;right:42%;top:0;height:40%;border-radius:0 0 8px 8px;background:#7d9195}
+.stage2 .chk div{background:#06403f;color:#fff}.stage2 .srv{background:#06403f}.stage2 .flow path{stroke:#0e8584}
+.stage2 .gear{border-color:#0e8584}.stage2 .gear::after{background:#06403f}.stage2 .cloud{background:#1ac2c1}.stage2 .cloud::before,.stage2 .cloud::after{background:#1ac2c1}
 /* step visuals */
 .bulb{position:absolute;left:50%;top:45%;width:38%;aspect-ratio:1;margin:-19% 0 0 -19%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fffbe0,#e9f86a 45%,#b2ca08 70%);box-shadow:0 0 60px #e9f86a;animation:glow 1.2s ease-in-out infinite alternate}
 .bulb::before{content:"";position:absolute;inset:-60%;border-radius:50%;background:repeating-conic-gradient(rgba(233,248,106,.5) 0 4deg,transparent 4deg 22deg);mask:radial-gradient(circle,transparent 38%,#000 40%,transparent 70%);-webkit-mask:radial-gradient(circle,transparent 38%,#000 40%,transparent 70%);animation:spin 6s linear infinite}
@@ -516,8 +527,9 @@ body.burn .smoke i{animation:puff 1.4s ease-out infinite;animation-delay:calc(va
 .dock label{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}
 .dock input{min-height:44px;font-size:16px;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:#0b5352;color:var(--ink)}
 body.armed .dock,body.run .dock,body.showing .dock,body.story .dock{opacity:0;pointer-events:none;transform:translate(-50%,30px)}
-.ghost{position:fixed;top:12px;left:12px;z-index:6;opacity:.25;font-size:14px;min-height:36px;padding:0 14px}
-.ghost:hover,.ghost:focus-visible{opacity:1}
+.ghost{position:fixed;top:12px;left:12px;z-index:10;opacity:.25;font-size:14px;min-height:36px;padding:0 14px}
+.ghost:hover,.ghost:focus-visible,body.ctl .ghost{opacity:1}
+body.ctl .dock{opacity:1!important;pointer-events:auto!important;transform:translate(-50%,0)!important;z-index:9}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--deep);text-shadow:none;border-left:1px solid rgba(255,255,255,.12);padding:20px;overflow:auto;z-index:7;transform:translateX(105%);transition:transform .35s}
 .drawer.open{transform:none}
 .drawer h3{margin:0 0 4px;font-size:22px}.drawer p{color:var(--mute);margin:0 0 14px;font-size:14px}
@@ -552,8 +564,8 @@ body.armed .dock,body.run .dock,body.showing .dock,body.story .dock{opacity:0;po
   <p>Your logos are already in. Upload a new PNG or SVG only if you want to change one.</p>
   <div id="logos"></div>
   <h3 style="margin-top:18px">Before launch: how we built it</h3>
-  <p>Set how long the build story runs before the last 20 seconds. The stages below share that time equally, in order. For example, 2 hours with 10 stages gives 12 minutes each. Each stage has its own animation and sound.</p>
-  <div class="jset" style="grid-template-columns:minmax(0,1fr) auto auto;align-items:end"><label>Total time (hours)<input type="number" id="jh" min="0.25" max="24" step="0.25"></label><button class="ts" id="jadd">+ Add stage</button><button class="ts" id="jdel">Remove last</button></div>
+  <p>The pipeline plays full screen before the last 20 seconds. The stages share its length equally (2 minutes with 10 stages gives 12 seconds each), and it plays the number of times you set, back to back. Each stage shows its own animation on a laptop screen, with its own sound.</p>
+  <div class="jset" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto;align-items:end"><label>Length (min)<input type="number" id="jh" min="0.5" max="30" step="0.5"></label><label>Plays<input type="number" id="jr" min="1" max="10" step="1"></label><button class="ts" id="jadd">+ Add stage</button><button class="ts" id="jdel">Remove last</button></div>
   <p id="jinfo" style="margin:8px 0 0"></p>
   <div id="jlist"></div>
   <h3 style="margin-top:18px">Teaser words</h3>
@@ -584,7 +596,7 @@ const DEF=[
  {n:8,k:'right',lab:'Managing Director',ttl:'Saraswathi R',sub:CO},
  {n:6,k:'zoom',lab:'Director & CEO',ttl:'Raju K',sub:CO},
  {n:4,k:'rise',lab:'Introducing',ttl:'Two new applications',sub:'BizBoard TaskFlow  ·  VeVerify API Portal'}];
-const JDEF={v:2,hours:2,phases:[
+const JDEF={v:3,mins:2,runs:3,phases:[
  {t:'Idea and requirements',k:'idea',w:'What our teams and clients need, written down first.'},
  {t:'UI design',k:'front',w:'Screens, colours and flows, designed before a line of code.'},
  {t:'Frontend',k:'typer',w:'Dashboards, forms and mobile views, built screen by screen.'},
@@ -603,7 +615,8 @@ const NAMES={vt:'Verifitech',bb:'BizBoard TaskFlow',vv:'VeVerify'};
 let st={target:null,slots:DEF.map(s=>({...s})),sound:true},logos={};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.slots)st={...st,...s}}catch(e){}
 if(st.sv!==SV){st.slots=DEF.map(s=>({...s}));st.sv=SV}
-if(!st.j||st.j.v!==2||!Array.isArray(st.j.phases))st.j=JSON.parse(JSON.stringify(JDEF));
+if(!st.j||!Array.isArray(st.j.phases))st.j=JSON.parse(JSON.stringify(JDEF));
+if(st.j.v!==3){st.j={v:3,mins:2,runs:3,phases:st.j.v===2?st.j.phases:JSON.parse(JSON.stringify(JDEF.phases))}}
 if(!Array.isArray(st.tease))st.tease=TEASE.slice();
 try{logos=JSON.parse(localStorage.getItem(LKEY)||'{}')||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -757,7 +770,8 @@ sizeBg();requestAnimationFrame(drawBg);
 const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+pad(s%60)};
 const hms=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60)};
 const fmtT=t=>new Date(t).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
-function jinfo(now){const n=Math.max(1,st.j.phases.length),end=tgt-SEQ*1000,span=rehearsal?50e3:Math.max(60e3,(+st.j.hours||2)*3600e3),start=end-span,B=span/n;return{n,B,start,end,i:Math.floor((now-start)/B)}}
+function jinfo(now){const n=Math.max(1,st.j.phases.length),end=tgt-SEQ*1000,runs=rehearsal?1:Math.max(1,Math.round(+st.j.runs||3)),R=rehearsal?50e3:Math.max(20e3,(+st.j.mins||2)*60e3),start=end-runs*R,B=R/n,el=now-start,run=Math.floor(el/R),within=el-run*R;
+ return{n,B,R,runs,start,end,run,i:el<0?-1:now>=end?n:Math.floor(within/B),within}}
 const fmtDur=ms=>ms>=3600e3?`${Math.floor(ms/3600e3)} h ${Math.round(ms%3600e3/60e3)} min`:ms>=60e3?`${Math.round(ms/60e3)} min`:`${Math.round(ms/1000)} s`;
 const ph=i=>st.j.phases[i]||JDEF.phases[i%JDEF.phases.length];
 const words=p=>String(p.w||'').split(/[·,]/).map(x=>x.trim()).filter(Boolean);
@@ -765,9 +779,7 @@ let barN=-1;
 function renderJourney(now){const J=jinfo(now),jb=$('#jbar');
  if(barN!==J.n){barN=J.n;jb.innerHTML='<i></i>'.repeat(J.n)}
  [...jb.children].forEach((b,k)=>b.className=k<J.i?'done':k===J.i?'now':'');
- if(J.i<0)$('#jnow').innerHTML=`<b>How we built it starts at ${fmtT(J.start)}</b><span>${J.n} stages · ${fmtDur(J.B)} each</span>`;
- else if(J.i<J.n){const p=ph(J.i),s0=J.start+J.i*J.B,nx=J.i+1<J.n?ph(J.i+1):null;
-  $('#jnow').innerHTML=`<b>Now · ${esc(p.t)}</b><span>Stage ${J.i+1} of ${J.n} · ${fmtT(s0)}–${fmtT(s0+J.B)}${nx?` · Next: ${esc(nx.t)}`:''}</span>`}}
+ if(J.i<0)$('#jnow').innerHTML=`<b>How we built it starts at ${fmtT(J.start)}</b><span>${fmtDur(J.R)} pipeline · plays ${J.runs} times</span>`;}
 const VIS={
  front:()=>`<div class="win">${[[4,14,92,9,'#06403f'],[4,27,20,68,'#0a5c5b'],[28,27,32,22,'#1ac2c1'],[63,27,33,22,'#b2ca08'],[28,53,68,42,'#1ac2c1']].map(([l,t,w,h,c],i)=>`<i class="blk" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%;background:${c};animation-delay:${i*.45}s"></i>`).join('')}</div>`,
  back:()=>`${[10,39,68].map(t=>`<div class="srv" style="top:${t}%"><i></i><i></i></div>`).join('')}<svg class="flow" viewBox="0 0 100 75" preserveAspectRatio="none"><path d="M44 15.75C58 15.75 58 37.5 70 37.5"/><path d="M44 37.5H70"/><path d="M44 59.25C58 59.25 58 37.5 70 37.5"/></svg><div class="db"></div>`,
@@ -804,19 +816,23 @@ const BVIS={
  dbs:()=>'<div class="dbs"><i></i><i></i><i></i></div>',
  hub:()=>{const L=['PAN','Aadhaar','GST','Bank','CIBIL','Court'];return`<svg class="hub" viewBox="0 0 200 150">${L.map((x,i)=>{const a=i/L.length*Math.PI*2-Math.PI/2,X=100+Math.cos(a)*72,Y=75+Math.sin(a)*56;return`<line x1="100" y1="75" x2="${X.toFixed(1)}" y2="${Y.toFixed(1)}" style="animation-delay:${i*.25}s"/><g class="sat" style="animation-delay:${i*.25+.3}s;transform-origin:${X.toFixed(1)}px ${Y.toFixed(1)}px"><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="19" fill="#fff"/><text x="${X.toFixed(1)}" y="${Y.toFixed(1)}" style="font-size:${x.length>5?7.5:9}px">${x}</text></g>`}).join('')}<circle cx="100" cy="75" r="24" fill="#b2ca08"/><text x="100" y="75" style="font-size:13px">API</text></svg>`},
  shield:()=>'<div class="shield"><svg viewBox="0 0 100 120"><path d="M50 4 94 20v34c0 30-19 52-44 62C25 106 6 84 6 54V20Z" fill="#1ac2c1" stroke="#fff" stroke-width="3"/><rect x="33" y="52" width="34" height="28" rx="5" fill="#fff"/><path d="M39 52V42a11 11 0 0 1 22 0v10" fill="none" stroke="#fff" stroke-width="6"/><circle cx="50" cy="66" r="4" fill="#06403f"/></svg><div class="scan"></div></div>',
- front:()=>VIS.front(),back:()=>VIS.back(),test:p=>VIS.test(p),fix:()=>VIS.fix(),deploy:()=>VIS.deploy(),gear:()=>VIS.gear()};
-function renderBStep(i,J){const p=ph(i),s0=J.start+i*J.B;
+ front:()=>VIS.front(),back:()=>VIS.back(),test:p=>VIS.test(/·/.test(p.w||'')?p:{w:''}),fix:()=>VIS.fix(),deploy:()=>VIS.deploy(),gear:()=>VIS.gear()};
+function packet(i){const g=$('#bgraph'),n=st.j.phases.length,GX=j=>n>1?50+j*(900/(n-1)):500,GY=j=>110+Math.sin(j*1.05)*62;g.querySelectorAll('.pkg').forEach(x=>x.remove());
+ let d=`M${GX(0)} ${GY(0)}`;for(let j=1;j<=i;j++)d+=` L${GX(j)} ${GY(j)}`;const nx=Math.min(n-1,i+1);d+=` L${GX(nx)} ${GY(nx)}`;
+ const dur=Math.max(1.2,(i+1)*.45).toFixed(2);
+ g.insertAdjacentHTML('beforeend',`<g class="pkg"><circle class="pk" r="7"><animateMotion dur="${dur}s" repeatCount="indefinite" path="${d}"/></circle><circle class="pk2" r="4"><animateMotion dur="${dur}s" begin="${(dur/2).toFixed(2)}s" repeatCount="indefinite" path="${d}"/></circle></g>`)}
+function renderBStep(i,J){const p=ph(i),s0=J.start+(J.run||0)*J.R+i*J.B;packet(i);
  document.querySelectorAll('#bgraph .gnode').forEach((g,j)=>g.setAttribute('class','gnode'+(j<i?' done':j===i?' now':'')));
  document.querySelectorAll('#bgraph .gfill').forEach((l,j)=>l.classList.toggle('on',j<i));
- $('#bcard').innerHTML=`<div class="k">Step ${i+1} of ${J.n}</div><h3>${esc(p.t)}</h3><p>${esc(p.w)}</p>`;
- $('#bvis').innerHTML=(BVIS[p.k]||BVIS.gear)(p);$('#bvis').style.animation='none';void $('#bvis').offsetWidth;$('#bvis').style.animation='';
+ $('#bcard').innerHTML=`<div class="k">Step ${i+1} of ${J.n}${J.runs>1&&!bPrev?` · run ${Math.min(J.runs,J.run+1)} of ${J.runs}`:''}</div><h3>${esc(p.t)}</h3><p>${esc(p.w)}</p>`;
+ $('#bvis').innerHTML=`<div class="lapm"><div class="scr2"><div class="ubar"><i></i><i></i><i></i><span>${esc(p.t)}</span></div><div class="stage2">${(BVIS[p.k]||BVIS.gear)(p)}</div></div><i class="base2"></i></div>`;$('#bvis').style.animation='none';void $('#bvis').offsetWidth;$('#bvis').style.animation='';
  $('#bstep').textContent=`${p.t} · ${fmtT(s0)} – ${fmtT(s0+J.B)}`;(BSFX[p.k]||BSFX.gear)()}
 function buildStory(now,rem){const J=jinfo(now),pv=bPrev&&now<bPrev.until;if(!pv)bPrev=null;
  const on=pv||(J.i>=0&&now<J.end),el=$('#build');el.classList.toggle('hide',!on);document.body.classList.toggle('story',on);
  if(!on){bStep=-1;return}
- drawGraph();const i=pv?bPrev.i:Math.min(J.n-1,J.i),key=(pv?'p':'')+i;
+ drawGraph();const i=pv?bPrev.i:Math.min(J.n-1,J.i),key=(pv?'p':J.run+'-')+i;
  if(key!==bStep){bStep=key;renderBStep(i,J)}
- const pc=pv?Math.round(100*(i+.5)/J.n):Math.min(100,Math.floor(100*(now-J.start)/(J.end-J.start)));$('#bpct').textContent=pc+'%';$('#bbar').style.width=pc+'%';$('#bmini').textContent=hms(rem)}
+ const pc=pv?Math.round(100*(i+.5)/J.n):Math.min(100,Math.floor(100*J.within/J.R));$('#bpct').textContent=pc+'%';$('#bbar').style.width=pc+'%';$('#bmini').textContent=hms(rem)}
 const BSFX={
  idea:()=>{tone(1319,.6,{v:.1});tone(1976,.8,{v:.07,at:.08});noise(.5,{v:.05,f:9000,type:'highpass',at:.1})},
  front:()=>{noise(.25,{v:.2,f:2000,f2:6000,q:4});noise(.25,{v:.18,f:2500,f2:7000,q:4,at:.3})},
@@ -841,11 +857,11 @@ function restart(t,reh){timers.forEach(clearTimeout);endFilms();panels.forEach(p
 
 /* controls */
 $('#set').onclick=()=>{arm();const v=$('#when').value;if(!v)return;const t=new Date(v).getTime();if(isNaN(t))return;st.target=t;save();restart(t,false)};
-$('#arm').onclick=()=>{arm();SFX.tick();document.body.classList.add('armed');try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}};
+$('#arm').onclick=()=>{arm();document.body.classList.remove('ctl');$('#ghost').textContent='Controls';SFX.tick();document.body.classList.add('armed');try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}};
 $('#reh').onclick=()=>{arm();restart(Date.now()+25000,true)};
 $('#rehFull').onclick=()=>{arm();restart(Date.now()+75000,true)};
 $('#snd').onclick=()=>{st.sound=!st.sound;save();sndBtn();arm();if(!st.sound)hush()};
-$('#ghost').onclick=()=>{document.body.classList.remove('armed');if(phase!=='clock')restart(st.target,false)};
+$('#ghost').onclick=()=>{document.body.classList.remove('armed');const on=document.body.classList.toggle('ctl');$('#ghost').textContent=on?'Hide controls':'Controls';if(on){$('#when').value=localVal(st.target);if(phase!=='clock')restart(st.target,false)}};
 $('#replay').onclick=()=>{arm();restart(Date.now()+21000,true)};
 $('#back').onclick=()=>restart(st.target,false);
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
@@ -862,12 +878,13 @@ function renderEditor(){
  renderJEdit();$('#tw').value=st.tease.join('\n');
  paintLogos()}
 function renderJEdit(){const J=jinfo(Date.now());
- $('#jh').value=st.j.hours;$('#jinfo').textContent=`${J.n} stages · ${fmtDur(J.B)} each · starts ${fmtT(J.start)}`;
- $('#jlist').innerHTML=st.j.phases.map((p,i)=>`<div class="slot jrow"><b>${fmtT(J.start+i*J.B)}</b><div><input data-p="${i}" data-f="t" placeholder="Stage title" value="${esc(p.t)}"><select data-p="${i}" data-f="k" aria-label="Animation">${Object.entries(KINDS).map(([k,l])=>`<option value="${k}"${p.k===k?' selected':''}>${l}</option>`).join('')}</select><input data-p="${i}" data-f="w" placeholder="One line about this stage" value="${esc(p.w)}"><button class="ts" data-pv="${i}">▶ Preview this stage</button></div></div>`).join('')}
+ $('#jh').value=st.j.mins;$('#jr').value=st.j.runs;$('#jinfo').textContent=`${J.n} stages · ${fmtDur(J.B)} each · plays ${J.runs} times · starts ${fmtT(J.start)}`;
+ $('#jlist').innerHTML=st.j.phases.map((p,i)=>`<div class="slot jrow"><b>+${fmtDur(i*J.B)}</b><div><input data-p="${i}" data-f="t" placeholder="Stage title" value="${esc(p.t)}"><select data-p="${i}" data-f="k" aria-label="Animation">${Object.entries(KINDS).map(([k,l])=>`<option value="${k}"${p.k===k?' selected':''}>${l}</option>`).join('')}</select><input data-p="${i}" data-f="w" placeholder="One line about this stage" value="${esc(p.w)}"><button class="ts" data-pv="${i}">▶ Preview this stage</button></div></div>`).join('')}
 const jUpd=e=>{const i=e.target.dataset.p;if(i==null)return;st.j.phases[i][e.target.dataset.f]=e.target.value;save()};
 $('#jlist').addEventListener('input',jUpd);$('#jlist').addEventListener('change',jUpd);
 $('#jlist').addEventListener('click',e=>{const i=e.target.dataset.pv;if(i==null)return;arm();const now=Date.now();bPrev={i:+i,until:now+20e3};bStep=-1;$('#drawer').classList.remove('open');if(phase==='clock')buildStory(now,tgt-now)});
-$('#jh').addEventListener('change',e=>{const v=+e.target.value;if(!(v>0))return;st.j.hours=v;save();barN=-1;renderJEdit()});
+$('#jh').addEventListener('change',e=>{const v=+e.target.value;if(!(v>0))return;st.j.mins=v;save();barN=-1;renderJEdit()});
+$('#jr').addEventListener('change',e=>{const v=Math.round(+e.target.value);if(!(v>=1))return;st.j.runs=v;save();barN=-1;renderJEdit()});
 $('#jadd').onclick=()=>{st.j.phases.push({t:'New stage',k:'gear',w:''});save();barN=-1;renderJEdit()};
 $('#jdel').onclick=()=>{if(st.j.phases.length>1){st.j.phases.pop();save();barN=-1;renderJEdit()}};
 $('#tw').addEventListener('input',e=>{st.tease=e.target.value.split('\n');teaseI=-1;save()});
